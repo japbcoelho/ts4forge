@@ -38,7 +38,7 @@ clap = { version = "4", features = ["derive"] }
 wgpu = "31"
 pollster = "1"
 bytemuck = { version = "1", features = ["derive"] }
-postcard = { version = "1", features = ["use-std"] }
+postcard = { version = "1", default-features = false, features = ["use-std"] }
 walkdir = "2"
 tempfile = "3"
 approx = "0.5"

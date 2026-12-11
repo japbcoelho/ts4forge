@@ -349,7 +349,9 @@ impl SpecDetails {
 // slot requires them. Callers with custom content roots can pass their index.
 fn default_index() -> Result<ContentIndex> {
     // Without a located game the index is empty and only the catalog rows decide.
-    let game_dir = ts4_dbpf::locate::game_dir().unwrap_or_default();
+    let game_dir = ts4_dbpf::locate::game_dir()
+        .filter(|d| ts4_dbpf::locate::is_game_dir(d))
+        .unwrap_or_default();
     let mods_dirs = std::env::var_os("TS4_MODS_DIR")
         .map(|s| std::env::split_paths(&s).collect())
         .unwrap_or_default();
