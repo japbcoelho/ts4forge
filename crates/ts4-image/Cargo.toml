@@ -1,0 +1,20 @@
+[package]
+name = "ts4-image"
+description = "TS4 texture decoding (DDS/DST/RLE2/RLES/LRLE/PNG), PNG output and compositing operations"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ts4-types.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+png.workspace = true
+texture2ddecoder.workspace = true
+rayon.workspace = true
+
+[dev-dependencies]
+ts4-dbpf.workspace = true
+approx.workspace = true
+tempfile.workspace = true
+ts4-gpu.workspace = true

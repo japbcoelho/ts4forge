@@ -1,0 +1,10 @@
+[package]
+name = "ts4-types"
+description = "Shared The Sims 4 identifiers: resource keys, resource type ids, age/gender, species, body types, outfit categories"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true

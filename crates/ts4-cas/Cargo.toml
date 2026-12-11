@@ -1,0 +1,20 @@
+[package]
+name = "ts4-cas"
+description = "CAS resources (CASP, TONE, SMOD, Sculpt, CAS presets, modifier tuning, STBL) and the searchable catalog"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ts4-types.workspace = true
+ts4-dbpf.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rayon.workspace = true
+roxmltree = "0.21"
+tempfile.workspace = true
+
+[dev-dependencies]
+approx.workspace = true

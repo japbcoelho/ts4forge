@@ -1,0 +1,25 @@
+[package]
+name = "ts4-texture"
+description = "Composites Sim textures: skin tone, overlays, makeup, tattoos, clothing with colour shifts, normal and specular maps"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ts4-types.workspace = true
+ts4-dbpf.workspace = true
+ts4-cas.workspace = true
+ts4-image.workspace = true
+ts4-sim.workspace = true
+ts4-assemble.workspace = true
+anyhow.workspace = true
+ts4-gpu.workspace = true
+wgpu.workspace = true
+bytemuck.workspace = true
+thiserror.workspace = true
+rayon.workspace = true
+
+[dev-dependencies]
+ts4-morph.workspace = true
+approx.workspace = true
+tempfile.workspace = true

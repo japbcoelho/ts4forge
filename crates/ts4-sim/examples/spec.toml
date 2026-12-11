@@ -1,0 +1,25 @@
+# A standalone everyday outfit. The names below are base-game CAS parts.
+first_name = "Mira"
+last_name = "Vale"
+age = "YoungAdult"
+gender = "Female"
+species = "Human"
+# The tone and sliders use stable instance IDs from a young adult woman in the test save.
+skin_tone = "0x000000000000AFC8"
+skin_tone_shift = 0.0
+
+[parts]
+Head = "yfHead"
+Hair = "yfHair_LongRocker_Brown"
+Top = "yfTop_TankBra_WhiteBlack"
+Bottom = "yfBottom_SkinnyLeather_Black"
+Shoes = "yfShoes_AnklePixie_Black"
+# Glasses = "MyMod_RoundGlasses_Black" # Use the internal name of an installed mod part.
+
+[face_modifiers]
+"0x49935E9720DDA449" = 0.25
+"0xDE62B22ED0CB3426" = 0.15
+"0xC78DC82E31765D67" = 0.10
+
+[body_modifiers]
+"0x7CC43260017AFE68" = 0.20

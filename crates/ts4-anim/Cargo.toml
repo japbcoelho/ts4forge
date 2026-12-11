@@ -1,0 +1,24 @@
+[package]
+name = "ts4-anim"
+description = "Game animations (CLIP): catalog, decoding, GPU sampling onto the Sim rig, glTF animations in the GLB"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ts4-types.workspace = true
+ts4-dbpf.workspace = true
+ts4-mesh.workspace = true
+ts4-gpu.workspace = true
+wgpu.workspace = true
+bytemuck.workspace = true
+glam.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rayon.workspace = true
+tempfile.workspace = true
+
+[dev-dependencies]
+approx.workspace = true

@@ -1,0 +1,12 @@
+[package]
+name = "ts4-gpu"
+description = "RTX (Vulkan via wgpu) context shared by the GPU stages: morphs, texture compositing, preview rendering"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+wgpu.workspace = true
+pollster.workspace = true
+bytemuck.workspace = true

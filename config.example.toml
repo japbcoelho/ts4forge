@@ -1,0 +1,6 @@
+# Copy this file to the ts4forge config folder and change the paths:
+#   Windows: %APPDATA%\ts4forge\config.toml
+#   Linux:   ~/.config/ts4forge/config.toml
+# Needed only when ts4forge cannot find the game by itself (see docs/CONFIGURATION.md).
+game = "/path/to/The Sims 4"
+docs = "/path/to/Documents/Electronic Arts/The Sims 4"

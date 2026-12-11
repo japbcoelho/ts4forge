@@ -1,0 +1,28 @@
+[package]
+name = "ts4-export"
+description = "Exports an assembled Sim to glTF 2.0/GLB (armature, skin weights, materials) and OBJ for Blender"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ts4-types.workspace = true
+ts4-mesh.workspace = true
+ts4-image.workspace = true
+ts4-assemble.workspace = true
+ts4-texture.workspace = true
+anyhow.workspace = true
+ts4-gpu.workspace = true
+wgpu.workspace = true
+bytemuck.workspace = true
+thiserror.workspace = true
+glam.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+png.workspace = true
+tempfile.workspace = true
+
+[dev-dependencies]
+ts4-dbpf.workspace = true
+ts4-sim.workspace = true
+approx.workspace = true

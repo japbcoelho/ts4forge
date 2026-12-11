@@ -1,0 +1,9 @@
+/target/
+# Build data downloaded by `cargo xtask fetch-data`
+crates/*/data/
+# Test fixtures extracted from the game; tests that need them are skipped without them
+crates/*/tests/data/*.bin
+crates/*/tests/data/*.geom
+/testdata/
+__pycache__/
+*.glb

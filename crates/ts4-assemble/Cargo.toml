@@ -1,0 +1,23 @@
+[package]
+name = "ts4-assemble"
+description = "Builds the 3D Sim: selects part meshes, applies modifiers, sculpts, physique, frame and BOND, culls hidden geometry"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ts4-types.workspace = true
+ts4-dbpf.workspace = true
+ts4-cas.workspace = true
+ts4-mesh.workspace = true
+ts4-morph.workspace = true
+ts4-sim.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+glam.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+ts4-gpu.workspace = true
+approx.workspace = true
+tempfile.workspace = true
