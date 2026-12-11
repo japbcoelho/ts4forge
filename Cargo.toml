@@ -32,7 +32,7 @@ memmap2 = "0.9"
 rayon = "1"
 glam = { version = "0.34", features = ["serde", "bytemuck"] }
 png = "0.18"
-bcdec_rs = "0.2"
+texture2ddecoder = "0.1"
 prost = "0.14"
 clap = { version = "4", features = ["derive"] }
 wgpu = "31"
