@@ -10,7 +10,7 @@ ts4-types.workspace = true
 anyhow.workspace = true
 thiserror.workspace = true
 png.workspace = true
-texture2ddecoder.workspace = true
+bcdec_rs.workspace = true
 rayon.workspace = true
 
 [dev-dependencies]

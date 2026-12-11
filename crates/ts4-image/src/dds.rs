@@ -1,7 +1,7 @@
 //! DDS mip-zero decoding and the s4pi DSTResource.cs whole-payload shuffle.
 use crate::{Result, Rgba8Image, image_bytes, word};
 use anyhow::{Context, bail, ensure};
-use texture2ddecoder as bc;
+use bcdec_rs as bc;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) enum Codec {
@@ -21,51 +21,42 @@ impl Codec {
         }
     }
 
-    /// BC2/3 always use four RGB colors. texture2ddecoder 0.1.2 routes them
-    /// through its three-color BC1 path when the endpoints are ascending.
-    fn color_block(self, input: &[u8], pixels: &mut [u32; 16]) {
-        let mut block: [u8; 16] = input.try_into().unwrap();
-        let a = u16::from_le_bytes([block[8], block[9]]);
-        let b = u16::from_le_bytes([block[10], block[11]]);
-        if a < b {
-            block.swap(8, 10);
-            block.swap(9, 11);
-            for indices in &mut block[12..16] {
-                *indices ^= 0x55;
+    /// Decodes one 4x4 block to RGBA8 rows. BC4 fills red and BC5 red and green;
+    /// the other channels stay 0 and alpha stays opaque.
+    fn decode_block(self, block: &[u8]) -> [u8; 64] {
+        let mut rgba = [0u8; 64];
+        match self {
+            Self::Bc1 => bc::bc1(block, &mut rgba, 16),
+            Self::Bc2 => bc::bc2(block, &mut rgba, 16),
+            Self::Bc3 => bc::bc3(block, &mut rgba, 16),
+            Self::Bc7 => bc::bc7(block, &mut rgba, 16),
+            Self::Bc4 | Self::Bc5 => {
+                let channels = if self == Self::Bc4 { 1 } else { 2 };
+                let mut plain = [0u8; 32];
+                if self == Self::Bc4 {
+                    bc::bc4(block, &mut plain, 4, false);
+                } else {
+                    bc::bc5(block, &mut plain, 8, false);
+                }
+                for (dst, src) in rgba.chunks_exact_mut(4).zip(plain.chunks_exact(channels)) {
+                    dst[..channels].copy_from_slice(src);
+                    dst[3] = 255;
+                }
             }
-        } else if a == b {
-            block[12..].fill(0);
         }
-        if self == Self::Bc2 {
-            bc::decode_bc2_block(&block, pixels)
-        } else {
-            bc::decode_bc3_block(&block, pixels)
-        }
+        rgba
     }
 
     pub(super) fn put_block(self, image: &mut Rgba8Image, index: usize, block: &[u8]) {
-        let mut pixels = [0xff00_0000; 16];
-        match self {
-            Self::Bc1 => bc::decode_bc1a_block(block, &mut pixels),
-            Self::Bc2 | Self::Bc3 => self.color_block(block, &mut pixels),
-            Self::Bc4 => bc::decode_bc4_block(block, &mut pixels),
-            Self::Bc5 => bc::decode_bc5_block(block, &mut pixels),
-            Self::Bc7 => bc::decode_bc7_block(block, &mut pixels),
-        }
+        let pixels = self.decode_block(block);
         let across = image.width.div_ceil(4) as usize;
         let x = (index % across) * 4;
         let y = (index / across) * 4;
         let width = image.width as usize;
         for row in 0..4.min(image.height as usize - y) {
             let offset = ((y + row) * width + x) * 4;
-            let end = offset + 4 * 4.min(width - x);
-            for (dst, src) in image.data[offset..end]
-                .chunks_exact_mut(4)
-                .zip(&pixels[row * 4..])
-            {
-                let [b, g, r, a] = src.to_le_bytes();
-                dst.copy_from_slice(&[r, g, b, a]);
-            }
+            let len = 4 * 4.min(width - x);
+            image.data[offset..offset + len].copy_from_slice(&pixels[row * 16..row * 16 + len]);
         }
     }
 }
